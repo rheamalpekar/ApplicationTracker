@@ -1,0 +1,5 @@
+[
+  {"text": "Fictional posting: Acorn Labs is hiring a Software Engineer in Austin, TX. Apply by January 15, 2027. Python and SQL required. Salary $80,000-$100,000.", "expected": {"company": "Acorn Labs", "role": "Software Engineer", "deadline": "2027-01-15"}},
+  {"text": "Fictional posting: River Test seeks a QA Engineer. Remote. Work with pytest and API tests. No closing date is provided.", "expected": {"company": "River Test", "role": "QA Engineer", "deadline": ""}},
+  {"text": "Fictional posting: Cedar Data. Position: Data Engineer. Chicago, IL. Skills: Python, SQL. Interviews begin March 3, 2027; the application deadline has not been announced.", "expected": {"company": "Cedar Data", "role": "Data Engineer", "deadline": ""}}
+]

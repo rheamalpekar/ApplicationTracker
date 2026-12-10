@@ -1,0 +1,753 @@
+{
+  "summary": {
+    "mode": "tier2_only",
+    "smoke_fixture_replay": true,
+    "cases": 5,
+    "failures": 0,
+    "groundedness_rate": 1.0,
+    "escalation_rate": 0.0,
+    "average_latency_ms": 1.2160000000000002,
+    "p95_latency_ms": 5.48,
+    "estimated_cost_per_100": null,
+    "omission_rate": 0.0,
+    "hallucination_rate": 0.0
+  },
+  "fields": {
+    "company": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "omission": 0,
+      "hallucination": 0,
+      "exact_match": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "role_title": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "omission": 0,
+      "hallucination": 0,
+      "exact_match": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "location": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "omission": 0,
+      "hallucination": 0,
+      "exact_match": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "deadline": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "omission": 0,
+      "hallucination": 0,
+      "exact_match": 5,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0
+    },
+    "pay": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "omission": 0,
+      "hallucination": 0,
+      "exact_match": 5,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0
+    },
+    "url": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "omission": 0,
+      "hallucination": 0,
+      "exact_match": 5,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0
+    },
+    "visa_sponsorship": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "omission": 0,
+      "hallucination": 0,
+      "exact_match": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "qualifications": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "omission": 0,
+      "hallucination": 0,
+      "exact_match": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "tech_stack": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "omission": 0,
+      "hallucination": 0,
+      "exact_match": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "records": [
+    {
+      "id": "synthetic-1",
+      "tags": [
+        "synthetic",
+        "plain"
+      ],
+      "error": null,
+      "metrics": {
+        "company": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "role_title": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "location": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "deadline": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "pay": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "url": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "visa_sponsorship": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "qualifications": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "tech_stack": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        }
+      },
+      "run": {
+        "model_used": "gemini-2.5-flash",
+        "escalated": false,
+        "escalation_reason": "",
+        "latency_ms": 0.36,
+        "estimated_cost_usd": null,
+        "attempts": [
+          {
+            "model": "gemini-2.5-flash",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "estimated_cost_usd": null
+          }
+        ],
+        "status": "ok"
+      },
+      "grounded": 6,
+      "non_null": 6
+    },
+    {
+      "id": "synthetic-2",
+      "tags": [
+        "synthetic",
+        "messy_html"
+      ],
+      "error": null,
+      "metrics": {
+        "company": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "role_title": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "location": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "deadline": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "pay": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "url": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "visa_sponsorship": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "qualifications": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "tech_stack": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        }
+      },
+      "run": {
+        "model_used": "gemini-2.5-flash",
+        "escalated": false,
+        "escalation_reason": "",
+        "latency_ms": 0.1,
+        "estimated_cost_usd": null,
+        "attempts": [
+          {
+            "model": "gemini-2.5-flash",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "estimated_cost_usd": null
+          }
+        ],
+        "status": "ok"
+      },
+      "grounded": 6,
+      "non_null": 6
+    },
+    {
+      "id": "synthetic-3",
+      "tags": [
+        "synthetic",
+        "missing_salary"
+      ],
+      "error": null,
+      "metrics": {
+        "company": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "role_title": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "location": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "deadline": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "pay": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "url": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "visa_sponsorship": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "qualifications": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "tech_stack": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        }
+      },
+      "run": {
+        "model_used": "gemini-2.5-flash",
+        "escalated": false,
+        "escalation_reason": "",
+        "latency_ms": 0.07,
+        "estimated_cost_usd": null,
+        "attempts": [
+          {
+            "model": "gemini-2.5-flash",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "estimated_cost_usd": null
+          }
+        ],
+        "status": "ok"
+      },
+      "grounded": 6,
+      "non_null": 6
+    },
+    {
+      "id": "synthetic-4",
+      "tags": [
+        "synthetic",
+        "ambiguous_sponsorship"
+      ],
+      "error": null,
+      "metrics": {
+        "company": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "role_title": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "location": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "deadline": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "pay": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "url": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "visa_sponsorship": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "qualifications": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "tech_stack": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        }
+      },
+      "run": {
+        "model_used": "gemini-2.5-flash",
+        "escalated": false,
+        "escalation_reason": "",
+        "latency_ms": 0.07,
+        "estimated_cost_usd": null,
+        "attempts": [
+          {
+            "model": "gemini-2.5-flash",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "estimated_cost_usd": null
+          }
+        ],
+        "status": "ok"
+      },
+      "grounded": 5,
+      "non_null": 5
+    },
+    {
+      "id": "synthetic-5",
+      "tags": [
+        "synthetic",
+        "long_input"
+      ],
+      "error": null,
+      "metrics": {
+        "company": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "role_title": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "location": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "deadline": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "pay": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "url": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "visa_sponsorship": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "qualifications": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        },
+        "tech_stack": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1,
+          "omission": 0,
+          "hallucination": 0
+        }
+      },
+      "run": {
+        "model_used": "gemini-2.5-flash",
+        "escalated": false,
+        "escalation_reason": "",
+        "latency_ms": 5.48,
+        "estimated_cost_usd": null,
+        "attempts": [
+          {
+            "model": "gemini-2.5-flash",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "estimated_cost_usd": null
+          }
+        ],
+        "status": "ok"
+      },
+      "grounded": 6,
+      "non_null": 6
+    }
+  ]
+}

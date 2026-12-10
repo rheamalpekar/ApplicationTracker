@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["id","raw_text","expected_output","tags","verified"],
+  "properties":{
+    "id":{"type":"string","minLength":1},
+    "raw_text":{"type":"string","minLength":1,"maxLength":120000},
+    "expected_output":{"type":"object","required":["company","role_title","location","deadline","pay","url","visa_sponsorship","qualifications","tech_stack"],"additionalProperties":{"type":["string","array","integer","null"]}},
+    "tags":{"type":"array","items":{"type":"string"}},
+    "verified":{"type":"boolean"},
+    "mock_response":{"type":"object"}
+  }
+}

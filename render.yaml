@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: application-ledger
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ledger-db
+          property: connectionString
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TIER1_MODEL
+        value: gemini-2.5-flash-lite
+      - key: TIER2_MODEL
+        value: gemini-2.5-flash
+      - key: COOKIE_SECURE
+        value: "true"
+databases:
+  - name: ledger-db
+    plan: basic-256mb
+    ipAllowList: []
