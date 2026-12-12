@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: application-ledger
@@ -12,11 +13,12 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: TIER1_MODEL
-        value: gemini-2.5-flash-lite
+        value: gemini-3.5-flash-lite
       - key: TIER2_MODEL
-        value: gemini-2.5-flash
+        value: gemini-3.8-flash
       - key: COOKIE_SECURE
         value: "true"
+
 databases:
   - name: ledger-db
     plan: basic-256mb
