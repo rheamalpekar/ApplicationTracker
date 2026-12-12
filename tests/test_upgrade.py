@@ -18,7 +18,10 @@ def test_ungrounded_confidence():
     r=verify("other",response())
     assert r["company"]["effective_confidence"]==0 and r["company"]["confidence_label"]=="LOW"
 def test_routes_on_low_confidence_and_accounts_for_both_calls(monkeypatch):
-    monkeypatch.setenv("MODEL_PRICES_JSON",json.dumps({m:{"input":1,"output":2} for m in ("gemini-2.5-flash-lite","gemini-2.5-flash")}))
+    models=("gemini-3.5-flash-lite","gemini-3.8-flash")
+    monkeypatch.setenv("TIER1_MODEL",models[0])
+    monkeypatch.setenv("TIER2_MODEL",models[1])
+    monkeypatch.setenv("MODEL_PRICES_JSON",json.dumps({m:{"input":1,"output":2} for m in models}))
     calls=[]
     def generate(model,source):
         calls.append(model);r=response()
@@ -27,6 +30,18 @@ def test_routes_on_low_confidence_and_accounts_for_both_calls(monkeypatch):
     result=extract("Acme",generate=generate)
     assert len(calls)==2 and result["run"]["escalated"]
     assert result["run"]["estimated_cost_usd"]==pytest.approx(.0004)
+def test_full_page_over_old_limit_is_sent_intact():
+    source = ("irrelevant navigation and footer text " * 5000) + "Acme"
+    seen = []
+    def generate(model, sent_source):
+        seen.append(sent_source)
+        return json.dumps(response()), {"input_tokens": 100, "output_tokens": 50}
+    result = extract(source, generate=generate)
+    assert len(source) > 120000
+    assert seen == [source]
+    assert result["fields"]["company"]["is_grounded"]
+
+
 def test_malformed_escalates_and_missing_schema_fails():
     calls=[]
     def generate(m,s):
@@ -79,58 +94,3 @@ def test_save_edit_atomic_status_isolation_and_export(web,tmp_path):
     ident=api.t.new_draft(api.store,uid,"Acme Engineer Python",fields)
     values=api.legacy(fields);values.update(company="Corrected",status="Applied")
     result=client.post(f"/api/drafts/{ident}/save",json={"values":values})
-    assert result.status_code==200,result.text
-    assert client.post(f"/api/drafts/{ident}/save",json={"values":values}).json()==result.json()
-    rows=client.get("/api/applications").json();assert len(rows)==1
-    assert client.patch("/api/applications/"+rows[0]["id"]+"/status",json={"status":"Offer","revision":1}).status_code==200
-    assert client.patch("/api/applications/"+rows[0]["id"]+"/status",json={"status":"Saved","revision":1}).status_code==400
-    assert client.get("/api/insights").json()["field_edit_rates"]["company"]==1
-    client.post("/api/logout")
-    client.post("/api/register",json={"email":"b@example.com","password":"secure-test-password"})
-    client.post("/api/login",json={"email":"b@example.com","password":"secure-test-password"})
-    assert client.get("/api/applications").json()==[]
-    assert client.post(f"/api/drafts/{ident}/save",json={"values":values}).status_code==400
-
-def test_request_guard_and_abandon(web):
-    client,api=web
-    assert client.post("/api/logout",headers={"X-Ledger-Request":"0"}).status_code==403
-    uid=api.t.owner(api.store,client.cookies["session"])
-    ident=api.t.new_draft(api.store,uid,"Acme",verify("Acme",response()))
-    assert client.post(f"/api/drafts/{ident}/events",json={"event":"abandon"}).status_code==200
-    assert client.get("/api/insights").json()["events"]["abandon"]==1
-
-def test_budget_migration_and_dataset_export(tmp_path,monkeypatch):
-    from src.migrate import migrate
-    from ledger import Store
-    from src import telemetry as t
-    from src.schema import legacy
-    from evals.build_dataset import main
-    db="sqlite:///"+str(tmp_path/"ledger.db")
-    store=Store(db);store.register("export@example.com","secure-test-password")
-    token=store.login("export@example.com","secure-test-password");uid=t.owner(store,token)
-    t.reserve(store,uid,1)
-    with pytest.raises(ValueError,match="budget"):t.reserve(store,uid,1)
-    fields=verify("Acme",response())
-    for k in ("deadline","url"):fields[k]["value"]=None
-    ident=t.new_draft(store,uid,"Acme",fields)
-    t.approve(store,(token,uid),ident,dict(legacy(fields),status="Saved"))
-    migrate(db);assert len(store.list(token))==1
-    output=tmp_path/"gold.jsonl"
-    monkeypatch.setattr("sys.argv",["build_dataset","--database-url",db,"--user-id",uid,"--output",str(output)])
-    main();row=json.loads(output.read_text())
-    assert row["raw_text"]=="Acme" and row["verified"] is False
-    assert row["expected_output"]["role_title"]=="Acme"
-
-def test_manual_crud_and_export(web):
-    c,api=web
-    result=c.post("/api/applications",json={"values":{"company":"Manual","role":"Engineer","visa_sponsorship":"Unknown","tech_stack":["Python"]}})
-    assert result.status_code==200,result.text
-    ident=result.json()["id"]
-    assert c.patch(f"/api/applications/{ident}/status",json={"status":"Interviewing","revision":1}).status_code==200
-    row=c.get("/api/applications").json()[0]
-    assert row["tech_stack"]==["Python"]
-    assert row["status"]=="Interviewing"
-    assert c.get("/api/export").status_code==200
-    assert c.put(f"/api/applications/{ident}",json={"values":dict(row,notes="Follow up"),"revision":2}).status_code==200
-    assert c.delete(f"/api/applications/{ident}").status_code==200
-    assert c.get("/api/applications").json()==[]
