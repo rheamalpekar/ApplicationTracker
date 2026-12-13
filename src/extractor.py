@@ -94,3 +94,171 @@ def gemini(model, source):
 def extract(source, mode="routed", generate=None, log=None):
     if not isinstance(source, str) or not source.strip():
         raise ValueError("Paste the text of one job posting or its full webpage.")
+
+    if len(source) > MAX_POSTING_CHARS:
+        raise ValueError(
+            "This page is longer than 500,000 characters. "
+            "Please paste the main page text, including the job description."
+        )
+
+    if mode not in ("routed", "tier1_only", "tier2_only"):
+        raise ValueError("Unknown extraction mode")
+
+    generate = generate or gemini
+    models = [
+        os.getenv("TIER1_MODEL", "gemini-3.5-flash-lite"),
+        os.getenv("TIER2_MODEL", "gemini-3.8-flash"),
+    ]
+
+    if mode == "tier2_only":
+        tiers = [1]
+    elif mode == "routed":
+        tiers = [0, 1]
+    else:
+        tiers = [0]
+
+    start = time.monotonic()
+    attempts = []
+    reasons = []
+    fields = None
+    terminal = None
+
+    for tier in tiers:
+        model = models[tier]
+        entry = {
+            "model": model,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "estimated_cost_usd": None,
+        }
+        attempts.append(entry)
+
+        try:
+            text, usage = generate(model, source)
+            entry.update(usage)
+
+            prices = json.loads(
+                os.getenv("MODEL_PRICES_JSON", "{}")
+            ).get(model)
+            if prices:
+                entry["estimated_cost_usd"] = (
+                    entry["input_tokens"] * prices["input"]
+                    + entry["output_tokens"] * prices["output"]
+                ) / 1e6
+
+            parsed = Extraction.model_validate_json(text).model_dump()
+
+            if not parsed["relevant"]:
+                terminal = (
+                    "I couldn't find a job posting in that text. "
+                    "Try copying the page text again, including the job title and description."
+                )
+                break
+
+            if parsed["multiple_jobs"]:
+                terminal = (
+                    "I found multiple full job postings but couldn't identify one primary role. "
+                    "Please paste the page for one vacancy."
+                )
+                break
+
+            fields = verify(source, parsed)
+            health = sum(
+                field["effective_confidence"]
+                for field in fields.values()
+            ) / len(fields)
+
+            issues = [
+                "ungrounded:" + key
+                for key in CRITICAL
+                if not fields[key]["is_grounded"]
+            ]
+            if health < 0.8:
+                issues.append("confidence_below_0.80")
+
+            if not issues or tier == 1 or mode != "routed":
+                break
+
+            reasons.extend(issues)
+
+        except (ValidationError, json.JSONDecodeError):
+            entry["error"] = "invalid_schema"
+            reasons.append("invalid_schema")
+            fields = None
+
+        except Exception as exc:
+            code = getattr(exc, "code", None)
+            message = str(exc)
+            api_key = os.getenv("GEMINI_API_KEY", "")
+            if api_key:
+                message = message.replace(api_key, "[REDACTED]")
+
+            safe_message = f"{type(exc).__name__}: {message[:1000]}"
+            logger.error(
+                "Gemini extraction attempt failed (model=%s, code=%s): %s",
+                model,
+                code,
+                safe_message,
+            )
+            entry["error"] = safe_message
+            reasons.append(f"provider_error:{type(exc).__name__}")
+            fields = None
+
+            if code in (401, 403, 429):
+                terminal = (
+                    "Provider authentication or quota failure; "
+                    "retry after correcting account settings."
+                )
+                break
+
+    total_cost = (
+        None
+        if any(
+            attempt["estimated_cost_usd"] is None
+            for attempt in attempts
+        )
+        else sum(
+            attempt["estimated_cost_usd"]
+            for attempt in attempts
+        )
+    )
+
+    run = {
+        "model_used": attempts[-1]["model"],
+        "escalated": len(attempts) > 1,
+        "escalation_reason": ";".join(dict.fromkeys(reasons)),
+        "latency_ms": round(
+            (time.monotonic() - start) * 1000,
+            2,
+        ),
+        "estimated_cost_usd": total_cost,
+        "attempts": attempts,
+        "status": "failed" if terminal or fields is None else "ok",
+    }
+
+    if os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT"):
+        try:
+            from src.tracing import emit
+            emit(run)
+        except Exception:
+            logger.warning("Trace export unavailable")
+
+    if log:
+        log(run)
+
+    if terminal or fields is None:
+        raise ExtractionFailure(
+            terminal
+            or "Extraction failed after bounded model attempts. Nothing was saved."
+        )
+
+    health_score = sum(
+        field["effective_confidence"]
+        for field in fields.values()
+    ) / len(fields)
+
+    return {
+        "fields": fields,
+        "run": run,
+        "health_score": health_score,
+    }
